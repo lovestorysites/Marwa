@@ -1221,6 +1221,10 @@
                 </div>
             </div>
         </div>
+
+        <p class="scroll-caption" data-aos="fade-up" data-aos-duration="800" style="margin-top: 50px;">
+            "every moment with you is a new chapter 💗"
+        </p>
     </section>
 
     <!-- Audio Modal -->
@@ -1233,10 +1237,7 @@
                 <p id="modalArtist" class="modal-song-artist">Artist</p>
             </div>
             <div class="modal-player">
-                <audio id="audioPlayer" controls>
-                    <source id="audioSource" src="" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
+                <iframe id="spotifyIframe" style="border-radius:12px" src="" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             <div class="modal-lyrics-container">
                 <p id="modalLyrics" class="modal-lyrics">Lyrics</p>
@@ -1298,28 +1299,28 @@
             {
                 title: "Iris",
                 artist: "Goo Goo Dolls",
-                src: "Songs/iris.mp3.mp3",
+                src: "https://open.spotify.com/embed/track/6Qyc6fS4DsZjB2mRW9DsQs?utm_source=generator",
                 lyrics: '"And all I can see is black eyes..."',
                 bg: "linear-gradient(135deg, #FFB3C6, #FF85A1)"
             },
             {
                 title: "Something About You",
                 artist: "Eyedress & Dent May",
-                src: "Songs/Something About You.mp3.mp3",
+                src: "https://open.spotify.com/embed/track/6pWSmD3BAnMm8LUlLSeJro?utm_source=generator",
                 lyrics: '"She looks just like a dream..."',
                 bg: "linear-gradient(135deg, #FFF8DC, #FFE4B5)"
             },
             {
                 title: "SC Christina Charm",
                 artist: "Pretty Little Baby",
-                src: "Songs/Pretty Little Baby.mp3.mp3",
+                src: "https://open.spotify.com/embed/track/5GQPBzoRBDxcAjwSSluQXD?utm_source=generator",
                 lyrics: '"You can ask the flowers, I sit for hours..."',
                 bg: "linear-gradient(135deg, #E6D4F5, #D8BFD8)"
             },
             {
                 title: "Cinnamon Girl",
                 artist: "Lana Del Rey",
-                src: "Songs/Cinnamon Girl.mp3.mp3",
+                src: "https://open.spotify.com/embed/track/2mdEsXPu8ZmkHRRtAdC09e?utm_source=generator",
                 lyrics: '"Violet Blue Cream red, to keep me out ....."',
                 bg: "linear-gradient(135deg, #F4A460, #E9967A)"
             }
@@ -1333,23 +1334,19 @@
             document.getElementById('modalArtist').textContent = song.artist;
             document.getElementById('modalLyrics').textContent = song.lyrics;
             
-            const audioPlayer = document.getElementById('audioPlayer');
-            document.getElementById('audioSource').src = song.src;
+            const iframe = document.getElementById('spotifyIframe');
+            iframe.src = song.src;
             
             document.getElementById('modalContent').style.background = song.bg;
-            
-            // Reload and play the audio
-            audioPlayer.load();
-            audioPlayer.play().catch(e => console.log("Auto-play prevented"));
             
             modal.classList.add('active');
         }
 
         function closePlayer() {
             const modal = document.getElementById('audioModal');
-            const audioPlayer = document.getElementById('audioPlayer');
+            const iframe = document.getElementById('spotifyIframe');
             
-            audioPlayer.pause();
+            iframe.src = ""; // Clear src to stop audio
             modal.classList.remove('active');
         }
     </script>
