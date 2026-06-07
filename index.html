@@ -586,14 +586,16 @@
         }
 
         .playlist-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 30px;
             max-width: 800px;
             width: 100%;
         }
 
         .song-card {
+            width: calc(50% - 15px);
             position: relative;
             cursor: pointer;
             border-radius: 12px;
@@ -922,6 +924,10 @@
             .cover-panel {
                 width: min(90vw, 350px);
             }
+            
+            .song-card {
+                width: 100%;
+            }
         }
 
         /* ============================================
@@ -1187,15 +1193,6 @@
         <div class="playlist-grid">
             <!-- Song 1 -->
             <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300" onclick="openPlayer(0)">
-                <div class="card-content" style="background: linear-gradient(135deg, #FFB3C6, #FF85A1);">
-                    <div class="play-icon-wrap"><span class="play-icon">♪</span></div>
-                    <h3 class="song-title">Iris</h3>
-                    <p class="song-artist">Goo Goo Dolls</p>
-                </div>
-            </div>
-
-            <!-- Song 2 -->
-            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400" onclick="openPlayer(1)">
                 <div class="card-content" style="background: linear-gradient(135deg, #FFF8DC, #FFE4B5);">
                     <div class="play-icon-wrap"><span class="play-icon">🎵</span></div>
                     <h3 class="song-title">Something About You</h3>
@@ -1203,8 +1200,8 @@
                 </div>
             </div>
 
-            <!-- Song 3 -->
-            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" onclick="openPlayer(2)">
+            <!-- Song 2 -->
+            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400" onclick="openPlayer(1)">
                 <div class="card-content" style="background: linear-gradient(135deg, #E6D4F5, #D8BFD8);">
                     <div class="play-icon-wrap"><span class="play-icon">♪</span></div>
                     <h3 class="song-title">SC Christina Charm</h3>
@@ -1212,8 +1209,8 @@
                 </div>
             </div>
 
-            <!-- Song 4 -->
-            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="600" onclick="openPlayer(3)">
+            <!-- Song 3 -->
+            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" onclick="openPlayer(2)">
                 <div class="card-content" style="background: linear-gradient(135deg, #F4A460, #E9967A);">
                     <div class="play-icon-wrap"><span class="play-icon">🎵</span></div>
                     <h3 class="song-title">Cinnamon Girl</h3>
@@ -1296,13 +1293,6 @@
 
         // Playlist Logic
         const songs = [
-            {
-                title: "Iris",
-                artist: "Goo Goo Dolls",
-                src: "https://open.spotify.com/embed/track/6Qyc6fS4DsZjB2mRW9DsQs?utm_source=generator",
-                lyrics: '"And all I can see is black eyes..."',
-                bg: "linear-gradient(135deg, #FFB3C6, #FF85A1)"
-            },
             {
                 title: "Something About You",
                 artist: "Eyedress & Dent May",
