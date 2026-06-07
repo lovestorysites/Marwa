@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Marwa 💗 — Chapter 1</title>
+    <meta name="description" content="A special manhwa-style birthday episode for Marwa. Happy Birthday from Abir 💗">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+           ============================================ */
+        :root {
+            --bg: #FFF0F5;
+            --pink: #FF85A1;
+            --light-pink: #FFB3C6;
+            --dark-ink: #1A1A2E;
+            --white: #ffffff;
+            --font-comic: 'Bangers', cursive;
+            --font-handwritten: 'Caveat', cursive;
+            --font-arabic: 'Cairo', sans-serif;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: var(--font-handwritten);
+            overflow-x: hidden;
+            color: var(--dark-ink);
+        }
+
+        /* ============================================
+           SPARKLE & DECORATIVE ELEMENTS
+           ============================================ */
+        .sparkle {
+            position: absolute;
+            font-size: 1.2rem;
+            animation: sparkle-float 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes sparkle-float {
+            0%, 100% { opacity: 0.4; transform: scale(0.8) translateY(0); }
+            50% { opacity: 1; transform: scale(1.2) translateY(-10px); }
+        }
+
+        /* ============================================
+           FALLING PETALS — SCREEN 1
+           ============================================ */
+        .petals-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .petal {
+            position: absolute;
+            top: -60px;
+            width: 18px;
+            height: 18px;
+            background: var(--pink);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.6;
+            animation: petal-fall linear infinite;
+        }
+
+        .petal:nth-child(odd) {
+            background: var(--light-pink);
+            width: 14px;
+            height: 14px;
+        }
+
+        @keyframes petal-fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) translateX(80px);
+                opacity: 0;
+            }
+        }
+
+        /* Generate 20 petals with varied positions & timings */
+        .petal:nth-child(1) { left: 5%; animation-duration: 8s; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 12%; animation-duration: 10s; animation-delay: 1s; }
+        .petal:nth-child(3) { left: 20%; animation-duration: 9s; animation-delay: 0.5s; }
+        .petal:nth-child(4) { left: 28%; animation-duration: 11s; animation-delay: 2s; }
+        .petal:nth-child(5) { left: 35%; animation-duration: 8.5s; animation-delay: 1.5s; }
+        .petal:nth-child(6) { left: 42%; animation-duration: 10.5s; animation-delay: 0.3s; }
+        .petal:nth-child(7) { left: 50%; animation-duration: 9.5s; animation-delay: 3s; }
+        .petal:nth-child(8) { left: 57%; animation-duration: 7.5s; animation-delay: 0.8s; }
+        .petal:nth-child(9) { left: 63%; animation-duration: 11.5s; animation-delay: 2.5s; }
+        .petal:nth-child(10) { left: 70%; animation-duration: 8s; animation-delay: 1.2s; }
+        .petal:nth-child(11) { left: 77%; animation-duration: 10s; animation-delay: 0.7s; }
+        .petal:nth-child(12) { left: 83%; animation-duration: 9s; animation-delay: 3.5s; }
+        .petal:nth-child(13) { left: 90%; animation-duration: 11s; animation-delay: 1.8s; }
+        .petal:nth-child(14) { left: 95%; animation-duration: 8.5s; animation-delay: 0.2s; }
+        .petal:nth-child(15) { left: 8%; animation-duration: 12s; animation-delay: 4s; }
+        .petal:nth-child(16) { left: 25%; animation-duration: 7s; animation-delay: 2.2s; }
+        .petal:nth-child(17) { left: 45%; animation-duration: 10s; animation-delay: 1.3s; }
+        .petal:nth-child(18) { left: 60%; animation-duration: 9.5s; animation-delay: 3.2s; }
+        .petal:nth-child(19) { left: 75%; animation-duration: 8s; animation-delay: 0.6s; }
+        .petal:nth-child(20) { left: 88%; animation-duration: 11s; animation-delay: 2.8s; }
+
+        /* ============================================
+           SCREEN 1 — THE CHAPTER COVER
+           ============================================ */
+        .screen-1 {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            position: relative;
+            background: linear-gradient(180deg, #FFE4EF 0%, #FFF0F5 40%, #FFDDE8 100%);
+            overflow: hidden;
+        }
+
+        .chapter-label {
+            font-family: var(--font-comic);
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            letter-spacing: 4px;
+            color: var(--dark-ink);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .chapter-subtitle {
+            font-family: var(--font-comic);
+            font-size: clamp(0.8rem, 2vw, 1.1rem);
+            color: var(--pink);
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cover-panel {
+            position: relative;
+            width: min(85vw, 420px);
+            background: var(--white);
+            border: 4px solid var(--dark-ink);
+            border-radius: 6px;
+            box-shadow:
+                8px 8px 0 var(--dark-ink),
+                12px 12px 30px rgba(26, 26, 46, 0.15);
+            overflow: hidden;
+            transform: rotate(-1deg);
+        }
+
+        .cover-panel img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+        }
+
+        /* Rough edge overlay */
+        .cover-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 3px solid var(--dark-ink);
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cover-title {
+            font-family: var(--font-comic);
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--dark-ink);
+            text-align: center;
+            margin-top: 30px;
+            line-height: 1.1;
+            text-shadow: 3px 3px 0 var(--light-pink);
+        }
+
+        .cover-title .name {
+            color: var(--pink);
+            display: block;
+            font-size: 1.1em;
+            text-shadow: 3px 3px 0 #FFD6E0;
+        }
+
+        .cover-tagline {
+            font-family: var(--font-handwritten);
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--pink);
+            text-align: center;
+            margin-top: 12px;
+            opacity: 0.85;
+        }
+
+        /* ============================================
+           SCREEN 2 — MANHWA PANELS GRID
+           ============================================ */
+        .screen-2 {
+            padding: 60px 20px 80px;
+            position: relative;
+            background: var(--bg);
+        }
+
+        .screen-2::before {
+            content: '✨ 💗 ✨';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+        }
+
+        .panels-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            padding-top: 30px;
+        }
+
+        .manga-panel {
+            position: relative;
+            background: var(--white);
+            border: 3.5px solid var(--dark-ink);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 5px 5px 0 var(--dark-ink);
+            transition: transform 0.3s ease;
+        }
+
+        .manga-panel:hover {
+            transform: scale(1.03) !important;
+            z-index: 5;
+        }
+
+        .manga-panel img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Panel 1 — large, spans 2 cols */
+        .panel-1 {
+            grid-column: 1 / -1;
+            transform: rotate(-0.5deg);
+        }
+        .panel-1 img {
+            aspect-ratio: 16/10;
+        }
+
+        /* Panel 2 — small */
+        .panel-2 {
+            transform: rotate(1.5deg);
+        }
+        .panel-2 img {
+            aspect-ratio: 1/1;
+        }
+
+        /* Panel 3 — small */
+        .panel-3 {
+            transform: rotate(-1deg);
+        }
+        .panel-3 img {
+            aspect-ratio: 1/1;
+        }
+
+        /* Panel 4 — medium, spans 2 cols */
+        .panel-4 {
+            grid-column: 1 / -1;
+            max-width: 400px;
+            justify-self: center;
+            transform: rotate(0.5deg);
+        }
+        .panel-4 img {
+            aspect-ratio: 4/5;
+        }
+
+        .panel-caption {
+            font-family: var(--font-arabic);
+            font-size: clamp(0.85rem, 2.2vw, 1.1rem);
+            text-align: center;
+            padding: 10px 8px;
+            background: var(--white);
+            color: var(--dark-ink);
+            font-weight: 700;
+            border-top: 2px solid var(--dark-ink);
+            direction: rtl;
+        }
+
+        .panel-caption.en {
+            font-family: var(--font-handwritten);
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            direction: ltr;
+        }
+
+        /* ============================================
+           SCREEN 3 — BIRTHDAY MESSAGE
+           ============================================ */
+        .screen-3 {
+            position: relative;
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, var(--bg), #FFE4EF);
+            overflow: hidden;
+        }
+
+        /* Manga speed lines */
+        .speed-lines {
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-conic-gradient(
+                    from 0deg at 50% 50%,
+                    transparent 0deg,
+                    rgba(255, 133, 161, 0.06) 2deg,
+                    transparent 4deg
+                );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .message-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .message-image-panel {
+            width: min(70vw, 320px);
+            background: var(--white);
+            border: 4px solid var(--dark-ink);
+            border-radius: 6px;
+            box-shadow: 6px 6px 0 var(--dark-ink);
+            overflow: hidden;
+            transform: rotate(1.5deg);
+        }
+
+        .message-image-panel img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        /* Speech bubble */
+        .speech-bubble {
+            position: relative;
+            background: var(--white);
+            border: 3px solid var(--dark-ink);
+            border-radius: 20px;
+            padding: 30px 28px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 4px 4px 0 var(--dark-ink);
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-bottom: 24px solid var(--dark-ink);
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-bottom: 20px solid var(--white);
+        }
+
+        .speech-bubble .greeting {
+            font-family: var(--font-comic);
+            font-size: 1.4rem;
+            color: var(--dark-ink);
+            margin-bottom: 12px;
+        }
+
+        .speech-bubble .arabic-text {
+            font-family: var(--font-arabic);
+            direction: rtl;
+            text-align: right;
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--dark-ink);
+            margin-bottom: 14px;
+        }
+
+        .speech-bubble .english-text {
+            font-family: var(--font-handwritten);
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--dark-ink);
+            margin-bottom: 14px;
+        }
+
+        .speech-bubble .arabic-text-2 {
+            font-family: var(--font-arabic);
+            direction: rtl;
+            text-align: right;
+            font-size: 1rem;
+            line-height: 1.9;
+            color: var(--dark-ink);
+            margin-bottom: 18px;
+        }
+
+        .speech-bubble .sign-off {
+            font-family: var(--font-handwritten);
+            font-size: 1.3rem;
+            color: var(--pink);
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           SCREEN 4 — HIGHLIGHT REEL
+           ============================================ */
+        .screen-4 {
+            padding: 60px 0;
+            background: linear-gradient(180deg, #FFE4EF, var(--bg));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen-4-title {
+            font-family: var(--font-comic);
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            text-align: center;
+            color: var(--dark-ink);
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0 var(--light-pink);
+        }
+
+        .scroll-strip-wrapper {
+            overflow: hidden;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .scroll-strip {
+            display: flex;
+            gap: 24px;
+            animation: infinite-scroll 30s linear infinite;
+            width: max-content;
+        }
+
+        .scroll-strip:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes infinite-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .strip-panel {
+            flex-shrink: 0;
+            width: 220px;
+            background: var(--white);
+            border: 3px solid var(--pink);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 4px 4px 15px rgba(255, 133, 161, 0.25);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .strip-panel:hover {
+            transform: scale(1.08) rotate(-1deg);
+        }
+
+        .strip-panel img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Sparkle decorations on strip panels */
+        .strip-panel::before {
+            content: '✨';
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 1.2rem;
+            z-index: 2;
+            animation: sparkle-float 2s ease-in-out infinite;
+        }
+
+        .strip-panel:nth-child(even)::before {
+            content: '💗';
+        }
+
+        .scroll-caption {
+            font-family: var(--font-handwritten);
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            text-align: center;
+            color: var(--pink);
+            margin-top: 35px;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+           SCREEN 4.5 — PLAYLIST SECTION
+           ============================================ */
+        .screen-4-5 {
+            padding: 80px 20px;
+            background: var(--bg);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .playlist-title {
+            font-family: var(--font-comic);
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--pink);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0 var(--dark-ink);
+        }
+
+        .playlist-subtitle {
+            font-family: var(--font-handwritten);
+            font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+            color: var(--dark-ink);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .playlist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .song-card {
+            position: relative;
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 10px;
+            background: var(--white);
+            border: 3px solid var(--dark-ink);
+            box-shadow: 6px 6px 0 var(--dark-ink);
+            transition: all 0.3s ease;
+        }
+
+        .song-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 10px 10px 0 var(--dark-ink), 0 0 20px var(--pink);
+            z-index: 2;
+        }
+
+        .song-card::before {
+            content: '✨';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .song-card:hover::before {
+            opacity: 1;
+            animation: sparkle-float 2s ease-in-out infinite;
+        }
+
+        .card-content {
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(26, 26, 46, 0.1);
+            height: 100%;
+        }
+
+        .play-icon-wrap {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 3px solid var(--dark-ink);
+            box-shadow: 3px 3px 0 var(--dark-ink);
+            transition: transform 0.3s ease;
+        }
+
+        .song-card:hover .play-icon-wrap {
+            transform: scale(1.1);
+        }
+
+        .play-icon {
+            font-size: 1.8rem;
+            color: var(--pink);
+        }
+
+        .song-title {
+            font-family: var(--font-comic);
+            font-size: 1.5rem;
+            color: var(--dark-ink);
+            margin-bottom: 8px;
+            line-height: 1.2;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .song-artist {
+            font-family: var(--font-handwritten);
+            font-size: 1.3rem;
+            color: var(--dark-ink);
+            opacity: 0.9;
+        }
+
+        /* Modal Styles */
+        .audio-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .audio-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: var(--white);
+            border: 4px solid var(--dark-ink);
+            border-radius: 16px;
+            padding: 40px 30px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 10px 10px 0 var(--pink);
+            z-index: 1001;
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+        }
+
+        .audio-modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark-ink);
+            cursor: pointer;
+            font-family: var(--font-comic);
+            transition: transform 0.2s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.2) rotate(90deg);
+        }
+
+        .modal-song-title {
+            font-family: var(--font-comic);
+            font-size: 2.2rem;
+            color: var(--dark-ink);
+            margin-bottom: 5px;
+        }
+
+        .modal-song-artist {
+            font-family: var(--font-handwritten);
+            font-size: 1.5rem;
+            color: var(--pink);
+            margin-bottom: 30px;
+        }
+
+        .modal-player audio {
+            width: 100%;
+            margin-bottom: 30px;
+            outline: none;
+        }
+
+        /* Customizing the audio element slightly where possible */
+        audio::-webkit-media-controls-panel {
+            background-color: var(--light-pink);
+        }
+        audio::-webkit-media-controls-play-button,
+        audio::-webkit-media-controls-mute-button {
+            background-color: var(--pink);
+            border-radius: 50%;
+        }
+
+        .modal-lyrics-container {
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px dashed var(--pink);
+            position: relative;
+        }
+
+        .modal-lyrics {
+            font-family: var(--font-handwritten);
+            font-size: 1.4rem;
+            color: var(--dark-ink);
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* ============================================
+           SCREEN 5 — THE FINAL PAGE
+           ============================================ */
+        .screen-5 {
+            min-height: 100vh;
+            background: var(--dark-ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle stars on dark background */
+        .screen-5::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(1px 1px at 10% 20%, rgba(255,179,198,0.4) 50%, transparent 50%),
+                radial-gradient(1px 1px at 30% 60%, rgba(255,133,161,0.3) 50%, transparent 50%),
+                radial-gradient(1.5px 1.5px at 50% 30%, rgba(255,179,198,0.5) 50%, transparent 50%),
+                radial-gradient(1px 1px at 70% 80%, rgba(255,133,161,0.3) 50%, transparent 50%),
+                radial-gradient(1px 1px at 85% 15%, rgba(255,179,198,0.4) 50%, transparent 50%),
+                radial-gradient(1.5px 1.5px at 20% 90%, rgba(255,133,161,0.35) 50%, transparent 50%),
+                radial-gradient(1px 1px at 60% 50%, rgba(255,179,198,0.3) 50%, transparent 50%),
+                radial-gradient(1px 1px at 90% 45%, rgba(255,133,161,0.4) 50%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .end-chapter {
+            font-family: var(--font-comic);
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--white);
+            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .end-subtitle {
+            font-family: var(--font-handwritten);
+            font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+            color: var(--pink);
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Beating heart */
+        .beating-heart {
+            font-size: 3rem;
+            animation: heartbeat 1.2s ease-in-out infinite;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        .final-image-panel {
+            width: min(60vw, 280px);
+            background: var(--white);
+            border: 3px solid var(--pink);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255, 133, 161, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-image-panel img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            object-fit: cover;
+            display: block;
+        }
+
+        .final-arabic {
+            font-family: var(--font-arabic);
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: var(--pink);
+            text-align: center;
+            direction: rtl;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 600px) {
+            .panels-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .panel-1 {
+                grid-column: 1;
+            }
+
+            .panel-4 {
+                grid-column: 1;
+                max-width: 100%;
+            }
+
+            .speech-bubble {
+                padding: 22px 18px;
+            }
+
+            .speech-bubble .arabic-text,
+            .speech-bubble .arabic-text-2 {
+                font-size: 0.95rem;
+            }
+
+            .strip-panel {
+                width: 170px;
+            }
+
+            .cover-panel {
+                width: min(90vw, 350px);
+            }
+        }
+
+        /* ============================================
+           CUSTOM AOS ANIMATIONS
+           ============================================ */
+        [data-aos="panel-drop"] {
+            opacity: 0;
+            transform: translateY(-80px) rotate(-2deg);
+            transition-property: opacity, transform;
+        }
+        [data-aos="panel-drop"].aos-animate {
+            opacity: 1;
+            transform: translateY(0) rotate(-1deg);
+        }
+
+        [data-aos="title-bounce"] {
+            opacity: 0;
+            transform: scale(0.5);
+            transition-property: opacity, transform;
+        }
+        [data-aos="title-bounce"].aos-animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        [data-aos="slide-left"] {
+            opacity: 0;
+            transform: translateX(-100px) rotate(-3deg);
+            transition-property: opacity, transform;
+        }
+        [data-aos="slide-left"].aos-animate {
+            opacity: 1;
+            transform: translateX(0) rotate(-0.5deg);
+        }
+
+        [data-aos="slide-right"] {
+            opacity: 0;
+            transform: translateX(100px) rotate(3deg);
+            transition-property: opacity, transform;
+        }
+        [data-aos="slide-right"].aos-animate {
+            opacity: 1;
+            transform: translateX(0) rotate(1.5deg);
+        }
+
+        [data-aos="bubble-pop"] {
+            opacity: 0;
+            transform: scale(0.3);
+            transition-property: opacity, transform;
+        }
+        [data-aos="bubble-pop"].aos-animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        [data-aos="pop-bounce"] {
+            opacity: 0;
+            transform: scale(0) rotate(-10deg);
+            transition-property: opacity, transform;
+        }
+        [data-aos="pop-bounce"].aos-animate {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+        }
+
+        /* Decorative speed line dividers between sections */
+        .section-divider {
+            width: 100%;
+            height: 60px;
+            background:
+                linear-gradient(to right, transparent, var(--light-pink) 20%, var(--pink) 50%, var(--light-pink) 80%, transparent);
+            clip-path: polygon(0 40%, 100% 0, 100% 60%, 0 100%);
+            opacity: 0.4;
+        }
+
+        /* Decorative hearts scattered */
+        .deco-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: deco-float 6s ease-in-out infinite;
+        }
+
+        @keyframes deco-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         SCREEN 1 — THE CHAPTER COVER
+         ============================================ -->
+    <section class="screen-1" id="screen-1">
+        <!-- Falling Petals -->
+        <div class="petals-container">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+        </div>
+
+        <!-- Decorative sparkles removed as requested -->
+
+
+        <p class="chapter-label" data-aos="fade-down" data-aos-duration="800">CHAPTER 1</p>
+        <p class="chapter-subtitle" data-aos="fade-down" data-aos-duration="800" data-aos-delay="200">"THE BEST PERSON I KNOW"</p>
+
+        <div class="cover-panel" data-aos="panel-drop" data-aos-duration="1200" data-aos-delay="400">
+            <img src="images/img1.jpg" alt="Manhwa characters in heart frame">
+        </div>
+
+        <h1 class="cover-title" data-aos="title-bounce" data-aos-duration="1000" data-aos-delay="800">
+            HAPPY BIRTHDAY
+            <span class="name">MARWA 💗</span>
+        </h1>
+
+        <p class="cover-tagline" data-aos="fade-up" data-aos-duration="800" data-aos-delay="1200">
+            a special episode, just for you
+        </p>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ============================================
+         SCREEN 2 — THE MANHWA PANELS GRID
+         ============================================ -->
+    <section class="screen-2" id="screen-2">
+        <div class="panels-grid">
+            <!-- Panel 1 — Large (chibi garden) -->
+            <div class="manga-panel panel-1" data-aos="slide-left" data-aos-duration="1000">
+                <img src="images/img6.jpg" alt="Chibi characters in garden">
+                <div class="panel-caption">كل يوم معاك قصة</div>
+            </div>
+
+            <!-- Panel 2 — Small (blushing) -->
+            <div class="manga-panel panel-2" data-aos="slide-right" data-aos-duration="1000" data-aos-delay="200">
+                <img src="images/img2.jpg" alt="Blushing manhwa character">
+                <div class="panel-caption">وقت الفرحة 😊</div>
+            </div>
+
+            <!-- Panel 3 — Small (crying chibi) -->
+            <div class="manga-panel panel-3" data-aos="slide-left" data-aos-duration="1000" data-aos-delay="400">
+                <img src="images/img3.jpg" alt="Crying chibi character">
+                <div class="panel-caption">وقت الدراما 😭</div>
+            </div>
+
+            <!-- Panel 4 — Medium (LOVE hearts) -->
+            <div class="manga-panel panel-4" data-aos="slide-right" data-aos-duration="1000" data-aos-delay="600">
+                <img src="images/img5.jpg" alt="Character wrapped in love hearts">
+                <div class="panel-caption en">pure love energy 💗</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ============================================
+         SCREEN 3 — THE BIRTHDAY MESSAGE PANEL
+         ============================================ -->
+    <section class="screen-3" id="screen-3">
+        <!-- Manga speed lines -->
+        <div class="speed-lines"></div>
+
+        <!-- Decorative elements removed as requested -->
+
+
+        <div class="message-container">
+            <div class="message-image-panel" data-aos="fade-down" data-aos-duration="1000">
+                <img src="images/img4.jpg" alt="Character with flowers">
+            </div>
+
+            <div class="speech-bubble" data-aos="bubble-pop" data-aos-duration="800" data-aos-delay="400" data-aos-easing="ease-out-back">
+                <p class="greeting">Marwa,</p>
+
+                <p class="arabic-text">
+                    عيد ميلاد سعيد يا اقرب ناسي 💗
+                    <br><br>
+                    من يوم ما عرفتك، حياتي بدات
+                    تتلون بألوان ما كنتش نعرفهم.
+                </p>
+
+                <p class="english-text">
+                    You're not just a friend —<br>
+                    you're a whole chapter I never<br>
+                    want to end.
+                </p>
+
+                <p class="arabic-text-2">
+                    كل عام وانتِ نور، ضحكة،
+                    وأحلى صفحة في القصة.
+                </p>
+
+                <p class="sign-off">
+                    Happy Birthday, bestie. 🌸<br>
+                    — Abir 🤍
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ============================================
+         SCREEN 4 — THE HIGHLIGHT REEL
+         ============================================ -->
+    <section class="screen-4" id="screen-4">
+        <h2 class="screen-4-title" data-aos="fade-down" data-aos-duration="800">✨ BEST MOMENTS ✨</h2>
+
+        <div class="scroll-strip-wrapper">
+            <div class="scroll-strip" id="scrollStrip">
+                <!-- First set of images -->
+                <div class="strip-panel"><img src="images/img1.jpg" alt="Moment 1"></div>
+                <div class="strip-panel"><img src="images/img2.jpg" alt="Moment 2"></div>
+                <div class="strip-panel"><img src="images/img3.jpg" alt="Moment 3"></div>
+                <div class="strip-panel"><img src="images/img4.jpg" alt="Moment 4"></div>
+                <div class="strip-panel"><img src="images/img5.jpg" alt="Moment 5"></div>
+                <div class="strip-panel"><img src="images/img6.jpg" alt="Moment 6"></div>
+                <div class="strip-panel"><img src="images/img7.jpg" alt="Moment 7"></div>
+                <!-- Duplicate set for infinite scroll -->
+                <div class="strip-panel"><img src="images/img1.jpg" alt="Moment 1"></div>
+                <div class="strip-panel"><img src="images/img2.jpg" alt="Moment 2"></div>
+                <div class="strip-panel"><img src="images/img3.jpg" alt="Moment 3"></div>
+                <div class="strip-panel"><img src="images/img4.jpg" alt="Moment 4"></div>
+                <div class="strip-panel"><img src="images/img5.jpg" alt="Moment 5"></div>
+                <div class="strip-panel"><img src="images/img6.jpg" alt="Moment 6"></div>
+                <div class="strip-panel"><img src="images/img7.jpg" alt="Moment 7"></div>
+            </div>
+        </div>
+
+        <p class="scroll-caption" data-aos="fade-up" data-aos-duration="800">
+            "every moment with you is a new chapter 💗"
+        </p>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ============================================
+         SCREEN 4.5 — SONGS THAT REMIND ME OF YOU
+         ============================================ -->
+    <section class="screen-4-5" id="screen-4-5">
+        <h2 class="playlist-title" data-aos="fade-down" data-aos-duration="800">♪ SONGS THAT REMIND ME OF YOU ♪</h2>
+        <p class="playlist-subtitle" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">a playlist for marwa 🎵</p>
+
+        <div class="playlist-grid">
+            <!-- Song 1 -->
+            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300" onclick="openPlayer(0)">
+                <div class="card-content" style="background: linear-gradient(135deg, #FFB3C6, #FF85A1);">
+                    <div class="play-icon-wrap"><span class="play-icon">♪</span></div>
+                    <h3 class="song-title">Iris</h3>
+                    <p class="song-artist">Goo Goo Dolls</p>
+                </div>
+            </div>
+
+            <!-- Song 2 -->
+            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="400" onclick="openPlayer(1)">
+                <div class="card-content" style="background: linear-gradient(135deg, #FFF8DC, #FFE4B5);">
+                    <div class="play-icon-wrap"><span class="play-icon">🎵</span></div>
+                    <h3 class="song-title">Something About You</h3>
+                    <p class="song-artist">Eyedress & Dent May</p>
+                </div>
+            </div>
+
+            <!-- Song 3 -->
+            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="500" onclick="openPlayer(2)">
+                <div class="card-content" style="background: linear-gradient(135deg, #E6D4F5, #D8BFD8);">
+                    <div class="play-icon-wrap"><span class="play-icon">♪</span></div>
+                    <h3 class="song-title">SC Christina Charm</h3>
+                    <p class="song-artist">Pretty Little Baby</p>
+                </div>
+            </div>
+
+            <!-- Song 4 -->
+            <div class="song-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="600" onclick="openPlayer(3)">
+                <div class="card-content" style="background: linear-gradient(135deg, #F4A460, #E9967A);">
+                    <div class="play-icon-wrap"><span class="play-icon">🎵</span></div>
+                    <h3 class="song-title">Cinnamon Girl</h3>
+                    <p class="song-artist">Lana Del Rey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Modal -->
+    <div class="audio-modal" id="audioModal">
+        <div class="modal-backdrop" onclick="closePlayer()"></div>
+        <div class="modal-content" id="modalContent">
+            <button class="close-btn" onclick="closePlayer()">✕</button>
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-song-title">Title</h3>
+                <p id="modalArtist" class="modal-song-artist">Artist</p>
+            </div>
+            <div class="modal-player">
+                <audio id="audioPlayer" controls>
+                    <source id="audioSource" src="" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+            <div class="modal-lyrics-container">
+                <p id="modalLyrics" class="modal-lyrics">Lyrics</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- ============================================
+         SCREEN 5 — THE FINAL PAGE
+         ============================================ -->
+    <section class="screen-5" id="screen-5">
+        <h2 class="end-chapter" data-aos="fade-down" data-aos-duration="1000">END OF CHAPTER 1</h2>
+
+        <p class="end-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            but our story?<br>
+            just getting started 🌸
+        </p>
+
+        <div class="beating-heart" data-aos="fade-in" data-aos-duration="800" data-aos-delay="600">💗</div>
+
+        <div class="final-image-panel" data-aos="pop-bounce" data-aos-duration="1000" data-aos-delay="900">
+            <img src="images/img5.jpg" alt="LOVE character">
+        </div>
+
+        <p class="final-arabic" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="1200">
+            عيد ميلاد سعيد مروى 💗
+        </p>
+    </section>
+
+    <!-- AOS Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 80,
+            easing: 'ease-out-cubic'
+        });
+
+        // Ensure infinite scroll strip works properly
+        document.addEventListener('DOMContentLoaded', () => {
+            const strip = document.getElementById('scrollStrip');
+            if (strip) {
+                const panelCount = strip.children.length / 2; // half are duplicates
+                const panelWidth = 220 + 24; // width + gap
+                const totalWidth = panelCount * panelWidth;
+
+                // Dynamically set animation duration based on content width
+                const speed = 50; // pixels per second
+                const duration = totalWidth / speed;
+                strip.style.animationDuration = duration + 's';
+            }
+        });
+
+        // Playlist Logic
+        const songs = [
+            {
+                title: "Iris",
+                artist: "Goo Goo Dolls",
+                src: "Songs/iris.mp3.mp3",
+                lyrics: '"And all I can see is black eyes..."',
+                bg: "linear-gradient(135deg, #FFB3C6, #FF85A1)"
+            },
+            {
+                title: "Something About You",
+                artist: "Eyedress & Dent May",
+                src: "Songs/Something About You.mp3.mp3",
+                lyrics: '"She looks just like a dream..."',
+                bg: "linear-gradient(135deg, #FFF8DC, #FFE4B5)"
+            },
+            {
+                title: "SC Christina Charm",
+                artist: "Pretty Little Baby",
+                src: "Songs/Pretty Little Baby.mp3.mp3",
+                lyrics: '"You can ask the flowers, I sit for hours..."',
+                bg: "linear-gradient(135deg, #E6D4F5, #D8BFD8)"
+            },
+            {
+                title: "Cinnamon Girl",
+                artist: "Lana Del Rey",
+                src: "Songs/Cinnamon Girl.mp3.mp3",
+                lyrics: '"Violet Blue Cream red, to keep me out ....."',
+                bg: "linear-gradient(135deg, #F4A460, #E9967A)"
+            }
+        ];
+
+        function openPlayer(index) {
+            const modal = document.getElementById('audioModal');
+            const song = songs[index];
+
+            document.getElementById('modalTitle').textContent = song.title;
+            document.getElementById('modalArtist').textContent = song.artist;
+            document.getElementById('modalLyrics').textContent = song.lyrics;
+            
+            const audioPlayer = document.getElementById('audioPlayer');
+            document.getElementById('audioSource').src = song.src;
+            
+            document.getElementById('modalContent').style.background = song.bg;
+            
+            // Reload and play the audio
+            audioPlayer.load();
+            audioPlayer.play().catch(e => console.log("Auto-play prevented"));
+            
+            modal.classList.add('active');
+        }
+
+        function closePlayer() {
+            const modal = document.getElementById('audioModal');
+            const audioPlayer = document.getElementById('audioPlayer');
+            
+            audioPlayer.pause();
+            modal.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
